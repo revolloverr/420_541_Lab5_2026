@@ -1,13 +1,17 @@
 using UnityEngine;
 
+<<<<<<< HEAD
 // Sends the player's movement to the Animator every frame
 // so the right animation plays at the right time.
+=======
+>>>>>>> 8bacadcdd9374cf71d2b9206ab00c82136bc44dc
 public class PlayerAnimatorController : MonoBehaviour
 {
     private Animator animator;       // plays the animations
     private PlayerMovement movement; // our movement script (for IsGrounded)
     private Rigidbody rb;            // used to read how fast the player moves
 
+<<<<<<< HEAD
     private void Start()
     {
         // Find the components on this same GameObject
@@ -17,6 +21,20 @@ public class PlayerAnimatorController : MonoBehaviour
     }
 
     private void Update()
+=======
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    void Start()
+    {
+         // Find the components on this same GameObject
+        animator = GetComponent<Animator>();
+        movement = GetComponent<PlayerMovement>();
+        rb = GetComponent<Rigidbody>();
+
+    }
+
+    // Update is called once per frame
+    void Update()
+>>>>>>> 8bacadcdd9374cf71d2b9206ab00c82136bc44dc
     {
         // Send the current speed to the blend tree (Idle/Walking/Running).
         // Unity 6 calls the Rigidbody's velocity linearVelocity.
@@ -30,5 +48,9 @@ public class PlayerAnimatorController : MonoBehaviour
         {
             animator.SetTrigger("doRoll");
         }
+<<<<<<< HEAD
+=======
+
+>>>>>>> 8bacadcdd9374cf71d2b9206ab00c82136bc44dc
     }
 }

@@ -19,6 +19,7 @@ public class PlayerMovement : MonoBehaviour
     private float turnInput;            // horizontal input for rotation
     private bool isGrounded;            // true when standing on the ground
     private bool jumpRequested = false; // set in Update(), used later
+<<<<<<< HEAD
 
         // Lets other scripts READ isGrounded, but not change it.
     // "=> isGrounded" means "when asked, return isGrounded".
@@ -26,6 +27,12 @@ public class PlayerMovement : MonoBehaviour
 
     // The methods from the next steps go here, inside the class
 
+=======
+    public bool IsGrounded => isGrounded;
+    // The methods from the next steps go here, inside the class
+
+
+>>>>>>> 8bacadcdd9374cf71d2b9206ab00c82136bc44dc
     // Start runs once, just before the first frame
     private void Start()
     {
@@ -50,13 +57,20 @@ private void Update()
 
         // Calculate forward movement relative to current facing direction
         moveDirection = transform.forward * moveZ;
+<<<<<<< HEAD
 
+=======
+>>>>>>> 8bacadcdd9374cf71d2b9206ab00c82136bc44dc
         // 3. Handle Jump Input
         if (Input.GetButtonDown("Jump") && isGrounded)
         {
             jumpRequested = true;
         }
     }
+<<<<<<< HEAD
+=======
+
+>>>>>>> 8bacadcdd9374cf71d2b9206ab00c82136bc44dc
     private void FixedUpdate()
     {
         MovePlayer();
@@ -67,8 +81,12 @@ private void Update()
             jumpRequested = false;
         }
     }
+<<<<<<< HEAD
 
        private void MovePlayer()
+=======
+    private void MovePlayer()
+>>>>>>> 8bacadcdd9374cf71d2b9206ab00c82136bc44dc
     {
         // Calculate velocity based on current forward vector
         Vector3 targetVelocity = moveDirection * moveSpeed;
@@ -83,6 +101,11 @@ private void Update()
         rb.AddForce(Vector3.up * jumpForce, ForceMode.VelocityChange);
     }
 
+<<<<<<< HEAD
 
 
 }
+=======
+}
+
+>>>>>>> 8bacadcdd9374cf71d2b9206ab00c82136bc44dc
